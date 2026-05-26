@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyinkansola Akinwunmi — Data Scientist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #0d0d0d;
+  --white: #f2f0eb;
+  --gray-1: #1a1a1a;
+  --gray-2: #2a2a2a;
+  --gray-3: #555;
+  --gray-4: #888;
+  --gray-5: #bbb;
+  --accent: #c8a96e;
+  --accent-dim: rgba(200,169,110,0.15);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ── HEADER ── */
+#header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 5%;
+  background: rgba(13,13,13,0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--gray-2);
+  transition: padding 0.3s;
+}
+
+#header.shrink { padding: 1rem 5%; }
+
+.header-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+
+.header-logo span { color: var(--accent); }
+
+nav ul {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+nav a {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gray-4);
+  transition: color 0.25s;
+}
+
+nav a:hover { color: var(--accent); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 5%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 5rem;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 80px;
+}
+
+.hero-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.4rem;
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.hero-name .italic { font-style: italic; color: var(--accent); }
+
+.hero-subtitle {
+  font-size: 1rem;
+  color: var(--gray-4);
+  margin-bottom: 1.8rem;
+  font-weight: 300;
+}
+
+.hero-desc {
+  color: var(--gray-4);
+  font-size: 0.95rem;
+  line-height: 1.9;
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.btn-filled {
+  background: var(--white);
+  color: var(--black);
+  border: 1px solid var(--white);
+}
+
+.btn-filled:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--black);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--gray-2);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* HERO PHOTO */
+.hero-photo-wrap {
+  position: relative;
+}
+
+.hero-photo-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px solid var(--gray-2);
+  z-index: 0;
+}
+
+.hero-photo-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  right: -14px;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--accent);
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  position: relative;
+  z-index: 1;
+  filter: grayscale(20%);
+  transition: filter 0.4s;
+}
+
+.hero-photo:hover { filter: grayscale(0%); }
+
+/* ── SECTION SHARED ── */
+.section {
+  padding: 7rem 5%;
+  border-top: 1px solid var(--gray-2);
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  max-width: 50px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin-bottom: 2rem;
+}
+
+.about-headline em { font-style: italic; color: var(--accent); }
+
+.about-body {
+  color: var(--gray-4);
+  font-size: 0.95rem;
+  line-height: 1.95;
+  margin-bottom: 1.2rem;
+}
+
+.about-body strong { color: var(--white); font-weight: 500; }
+
+/* SKILLS */
+.skills-section { margin-top: 3rem; }
+
+.skills-heading {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray-5);
+  margin-bottom: 1.5rem;
+}
+
+.skills-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.skill-group-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill {
+  font-size: 0.78rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--gray-2);
+  color: var(--gray-4);
+  letter-spacing: 0.05em;
+  transition: all 0.25s;
+}
+
+.pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+/* ── PROJECTS ── */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.project-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 2rem;
+  align-items: start;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--gray-2);
+  transition: background 0.25s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.project-item:first-child { border-top: 1px solid var(--gray-2); }
+
+.project-item:hover { background: rgba(255,255,255,0.02); }
+
+.project-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem;
+  color: var(--gray-3);
+  padding-top: 0.15rem;
+  font-style: italic;
+}
+
+.project-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+  transition: color 0.25s;
+}
+
+.project-item:hover .project-title { color: var(--accent); }
+
+.project-desc {
+  color: var(--gray-4);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--gray-2);
+  color: var(--gray-3);
+}
+
+.project-arrow {
+  font-size: 1.1rem;
+  color: var(--gray-3);
+  padding-top: 0.2rem;
+  transition: all 0.3s;
+}
+
+.project-item:hover .project-arrow {
+  color: var(--accent);
+  transform: translate(4px, -4px);
+}
+
+/* ── CONTACT ── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+.contact-headline em { font-style: italic; color: var(--accent); }
+
+.contact-note {
+  color: var(--gray-4);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.3rem 0;
+  border-bottom: 1px solid var(--gray-2);
+  color: var(--white);
+  text-decoration: none;
+  transition: all 0.25s;
+}
+
+.contact-link:first-child { border-top: 1px solid var(--gray-2); }
+
+.contact-link:hover { padding-left: 8px; }
+
+.contact-link-left { display: flex; flex-direction: column; }
+
+.contact-link-platform {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray-3);
+  margin-bottom: 0.2rem;
+}
+
+.contact-link-value {
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition: color 0.25s;
+}
+
+.contact-link:hover .contact-link-value { color: var(--accent); }
+
+.contact-link-arrow {
+  font-size: 1rem;
+  color: var(--gray-3);
+  transition: all 0.3s;
+}
+
+.contact-link:hover .contact-link-arrow {
+  color: var(--accent);
+  transform: translate(4px, -4px);
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 2rem 5%;
+  border-top: 1px solid var(--gray-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 100%;
+}
+
+.footer-text {
+  font-size: 0.75rem;
+  color: var(--gray-3);
+  letter-spacing: 0.06em;
+}
+
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem;
+  color: var(--gray-3);
+  font-style: italic;
+}
+
+/* ── FADE IN ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav ul { display: none; }
+  .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-photo-wrap { max-width: 320px; margin: 0 auto; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .project-item { grid-template-columns: 40px 1fr; }
+  .project-arrow { display: none; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 4rem 5%; }
+  .hero-name { font-size: 2.4rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header id="header">
+  <a href="#hero" class="header-logo">OA<span>.</span></a>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <!-- EDIT EYEBROW TEXT -->
+      <p class="hero-eyebrow">Data Scientist · Lagos, Nigeria</p>
+
+      <!-- YOUR NAME — do not edit -->
+      <h1 class="hero-name">
+        Oyinkansola<br>
+        <span class="italic">Akinwunmi</span>
+      </h1>
+
+      <!-- EDIT SUBTITLE -->
+      <p class="hero-subtitle">Turning data into decisions.</p>
+
+      <!-- EDIT YOUR ONE-LINE BIO -->
+      <p class="hero-desc">
+        I'm a data scientist passionate about extracting meaning from complex datasets. I build models, tell stories with data, and educate the next generation of data professionals through <strong style="color:var(--white);font-weight:500;">That Data Babe</strong>.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-filled">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+
+    <!-- YOUR PHOTO — make sure IMG_0864.jpeg is in the same folder as this file -->
+    <div class="hero-photo-wrap reveal">
+      <img src="IMG_0864.jpeg" alt="Oyinkansola Akinwunmi" class="hero-photo">
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <p class="section-title">About</p>
+    <div class="about-grid">
+      <div class="reveal">
+        <h2 class="about-headline">
+          I find the story<br>
+          hiding inside<br>
+          <em>the numbers.</em>
+        </h2>
+
+        <!-- EDIT YOUR BIO PARAGRAPHS -->
+        <p class="about-body">
+          I'm a data scientist based in Lagos, Nigeria with a strong foundation in <strong>Python, SQL, statistics, and machine learning</strong>. I'm currently completing my <strong>100 Days of Data</strong> challenge — building real-world projects every day and documenting the journey.
+        </p>
+        <p class="about-body">
+          I also run <strong>That Data Babe</strong> (@thatdatababe_), a data science education brand on Instagram where I break down complex concepts for beginners — because data should be accessible to everyone.
+        </p>
+      </div>
+
+      <div class="reveal">
+        <div class="skills-section">
+          <p class="skills-heading">Technical Skills</p>
+          <div class="skills-groups">
+
+            <!-- EDIT SKILLS AS YOU LEARN MORE -->
+            <div>
+              <p class="skill-group-label">Languages</p>
+              <div class="skill-pills">
+                <span class="pill">Python</span>
+                <span class="pill">SQL</span>
+                <span class="pill">R</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="skill-group-label">Libraries & Tools</p>
+              <div class="skill-pills">
+                <span class="pill">Pandas</span>
+                <span class="pill">NumPy</span>
+                <span class="pill">Scikit-learn</span>
+                <span class="pill">Matplotlib</span>
+                <span class="pill">Seaborn</span>
+                <span class="pill">Jupyter</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="skill-group-label">Data & Viz</p>
+              <div class="skill-pills">
+                <span class="pill">Power BI</span>
+                <span class="pill">Excel</span>
+                <span class="pill">Google Sheets</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="skill-group-label">Other</p>
+              <div class="skill-pills">
+                <span class="pill">Git & GitHub</span>
+                <span class="pill">Statistics</span>
+                <span class="pill">Data Storytelling</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section class="section" id="projects">
+  <div class="section-inner">
+    <p class="section-title">Projects</p>
+    <div class="projects-list">
+
+      <!-- PROJECT 1 — EDIT: replace href="#" with your GitHub/notebook link -->
+      <a href="#" class="project-item reveal">
+        <span class="project-num">01</span>
+        <div>
+          <!-- EDIT PROJECT TITLE -->
+          <h3 class="project-title">Project Title Here</h3>
+          <!-- EDIT PROJECT DESCRIPTION -->
+          <p class="project-desc">
+            A short description of what this project does, what dataset you used, and what insight or model you built. 2–3 sentences is perfect.
+          </p>
+          <div class="project-tags">
+            <!-- EDIT TAGS -->
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">EDA</span>
+          </div>
+        </div>
+        <span class="project-arrow">↗</span>
+      </a>
+
+      <!-- PROJECT 2 -->
+      <a href="#" class="project-item reveal">
+        <span class="project-num">02</span>
+        <div>
+          <h3 class="project-title">Project Title Here</h3>
+          <p class="project-desc">
+            A short description of what this project does, what dataset you used, and what insight or model you built. 2–3 sentences is perfect.
+          </p>
+          <div class="project-tags">
+            <span class="tag">SQL</span>
+            <span class="tag">Data Cleaning</span>
+            <span class="tag">Visualization</span>
+          </div>
+        </div>
+        <span class="project-arrow">↗</span>
+      </a>
+
+      <!-- PROJECT 3 -->
+      <a href="#" class="project-item reveal">
+        <span class="project-num">03</span>
+        <div>
+          <h3 class="project-title">Project Title Here</h3>
+          <p class="project-desc">
+            A short description of what this project does, what dataset you used, and what insight or model you built. 2–3 sentences is perfect.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+        <span class="project-arrow">↗</span>
+      </a>
+
+      <!-- ADD MORE PROJECTS BY COPYING THE BLOCK ABOVE -->
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <p class="section-title">Contact</p>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h2 class="contact-headline">
+          Let's work<br>
+          <em>together.</em>
+        </h2>
+        <!-- EDIT CONTACT NOTE -->
+        <p class="contact-note">
+          Open to data science roles, collaborations, freelance projects, and speaking on data education. Based in Lagos — open to remote work globally.
+        </p>
+      </div>
+
+      <div class="contact-links reveal">
+
+        <!-- EDIT YOUR EMAIL -->
+        <a href="mailto:your@email.com" class="contact-link">
+          <div class="contact-link-left">
+            <span class="contact-link-platform">Email</span>
+            <span class="contact-link-value">your@email.com</span>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+
+        <!-- EDIT YOUR LINKEDIN -->
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-left">
+            <span class="contact-link-platform">LinkedIn</span>
+            <span class="contact-link-value">linkedin.com/in/yourprofile</span>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+
+        <!-- GITHUB — already set -->
+        <a href="https://github.com/thatdatababe0" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-left">
+            <span class="contact-link-platform">GitHub</span>
+            <span class="contact-link-value">github.com/thatdatababe0</span>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+
+        <!-- INSTAGRAM — already set -->
+        <a href="https://instagram.com/thatdatababe_" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-left">
+            <span class="contact-link-platform">Instagram</span>
+            <span class="contact-link-value">@thatdatababe_</span>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p class="footer-text">© 2026 Oyinkansola Akinwunmi. All rights reserved.</p>
+  <p class="footer-brand">That Data Babe</p>
+</footer>
+
+<script>
+  // Shrink header on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('shrink', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
